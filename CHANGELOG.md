@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+- Add encrypted version 1 recovery kits for email and biometric accounts. Users can check the saved wallet addresses locally, then sign in to the original account with the kit and its recovery code. The existing wallet addresses and encrypted records are preserved.
+- Expose server session validity separately from local wallet lock state. Guard in-flight recovery and unlock operations against a logout, lock, account change or cancellation.
+- Include the recovery guide in the package and verify the exported APIs in a tarball install.
+- Raise the supported viem floor to 2.58.10. Update the test toolchain and resolve dependency advisories affecting WebSocket, process and glob packages.
+
+### Post-quantum work
+
+ML-DSA is being evaluated as an additional signature for an opt-in hybrid login. Version 0.7.0 ships the existing login and wallet cryptography. Existing account identifiers, key derivation inputs and wallet addresses are unchanged. See [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) for the signature standard.
+
 ## 0.6.6
 
 - Add a dedicated real-device passkey QA page, redacted local reports and a physical-device checklist.
